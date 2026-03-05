@@ -26,10 +26,9 @@ export default async function handler(req, res) {
     auth: { persistSession: false },
   });
 
-  // Whitelist rule: user is allowed if any row exists with status='claimed'
   const { data, error } = await supabase
     .from("license_claims")
-    .select("roblox_user_id,status")
+    .select("roblox_user_id")
     .eq("roblox_user_id", uid)
     .eq("status", "claimed")
     .limit(1);
